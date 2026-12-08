@@ -63,8 +63,8 @@ function addShape(buffer, color, drawShape) {
 }
 
 function buildBouquet() {
-  const scale = Math.min(W / 780, H / 850) * .94;
-const step = 3;
+  const scale = Math.min(W / 900, H / 1000) * .94;
+const step = 7;
   const bw = Math.max(500, Math.min(900, W / scale));
   const bh = Math.max(650, Math.min(1000, H / scale));
 
