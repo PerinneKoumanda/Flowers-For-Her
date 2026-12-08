@@ -3,142 +3,199 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
-  background: #080710;
-  color: #ffe5ef;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
+  width: 100%;
+  min-height: 100%;
+  background: #030305;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
 }
 
 .scene {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
   position: relative;
-  padding: 20px 12px;
+  width: 100vw;
+  height: 100svh;
+  min-height: 600px;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, #17101b 0%, #09070d 38%, #030305 78%);
 }
 
 .intro {
   position: absolute;
   z-index: 5;
-  top: 50%;
-  transform: translateY(-50%);
-  animation: fadeIn 2s ease;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  transition: opacity .5s ease, transform .5s ease;
 }
 
-.small {
-  color: #d58aaa;
+.intro.hide {
+  opacity: 0;
+  transform: translateY(-18px);
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: #d9a9bf;
+  font: 10px/1.5 Arial, sans-serif;
   letter-spacing: 5px;
-  font-size: 11px;
+  margin-bottom: 20px;
 }
 
-h1 {
-  font-weight: normal;
-  font-size: clamp(34px, 7vw, 65px);
-  line-height: 1.2;
-  text-shadow: 0 0 30px #e96b9b;
+.intro h1 {
+  font-size: clamp(38px, 7vw, 72px);
+  line-height: 1.08;
+  font-weight: 400;
+  margin: 0 0 34px;
 }
 
-.heart {
-  font-size: 35px;
-  color: #f7a9c6;
+button {
+  cursor: pointer;
+  border: 1px solid rgba(244, 195, 218, .55);
+  background: rgba(255, 255, 255, .04);
+  color: #f8dce9;
+  border-radius: 40px;
+  padding: 13px 23px;
+  font: 13px Arial, sans-serif;
+  letter-spacing: 1px;
+  transition: background .2s, transform .2s;
 }
 
-#countdown {
+button:hover {
+  background: rgba(255, 255, 255, .12);
+  transform: translateY(-2px);
+}
+
+button span {
+  margin-left: 8px;
+  color: #ff9fc7;
+}
+
+#bouquet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+#bouquet.show {
+  opacity: 1;
+}
+
+.countdown {
   position: absolute;
   z-index: 4;
-  font-size: clamp(80px, 18vw, 140px);
-  color: #ffb5d2;
-  text-shadow: 0 0 40px #ff5b9d;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(70px, 15vw, 150px);
+  color: #f5c5d9;
+  font-style: italic;
   opacity: 0;
   pointer-events: none;
 }
 
-#bouquet {
-  width: min(100%, 850px);
-  height: auto;
-  opacity: 0;
-  transition: opacity 1.5s ease;
-  position: relative;
-  z-index: 2;
+.countdown.pop {
+  animation: countPop .65s ease both;
 }
 
-.ending {
-  opacity: 0;
-  transform: translateY(15px);
-  transition: 2s ease;
-  font-size: clamp(15px, 3vw, 23px);
-  line-height: 1.6;
-  color: #ffd0e1;
-  text-shadow: 0 0 20px #e96b9b;
+@keyframes countPop {
+  0% { opacity: 0; transform: scale(.65); }
+  25% { opacity: 1; transform: scale(1.08); }
+  75% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+
+.message {
+  position: absolute;
   z-index: 3;
+  left: 20px;
+  right: 20px;
+  bottom: 8%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s ease, transform 1s ease;
+  pointer-events: none;
 }
 
-.ending.show {
+.message.show {
   opacity: 1;
   transform: translateY(0);
 }
 
+.message p {
+  margin: 0 0 10px;
+  color: #f5dce7;
+  font-size: clamp(16px, 2.5vw, 23px);
+  font-style: italic;
+}
+
+.message span {
+  color: #dca5bc;
+  font-size: 14px;
+}
+
 .controls {
+  position: absolute;
+  z-index: 6;
+  right: 18px;
+  top: 18px;
   display: flex;
-  gap: 12px;
-  margin-top: 15px;
-  z-index: 5;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity .5s ease;
 }
 
-button {
-  border: 1px solid #b96c91;
-  color: #ffe8f1;
-  background: #281523;
-  border-radius: 30px;
-  padding: 11px 22px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: .3s;
+.controls.show {
+  opacity: 1;
 }
 
-button:hover {
-  background: #713452;
-  box-shadow: 0 0 20px #ff79ae55;
+.controls button {
+  padding: 9px 13px;
+  font-size: 11px;
+  letter-spacing: .4px;
 }
 
 .signature {
-  font-size: 9px;
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(220, 185, 202, .35);
+  font: 9px Arial, sans-serif;
   letter-spacing: 4px;
-  color: #98758e;
-  margin-top: 22px;
 }
 
-.stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+@media (max-width: 600px) {
+  .scene {
+    min-height: 500px;
+  }
+
+  .controls {
+    top: 12px;
+    right: 12px;
+  }
+
+  .message {
+    bottom: 7%;
+  }
 }
 
-.star {
-  position: absolute;
-  color: #ffcee4;
-  animation: twinkle 3s infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .15; transform: scale(.7); }
-  to { opacity: .9; transform: scale(1.3); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media(max-width: 600px) {
-  .scene { padding: 10px; }
-  .controls { margin-top: 5px; }
-  button { padding: 10px 16px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
