@@ -25,18 +25,20 @@ let musicOn = false;
 // ------------------------------------------------
 
 const sourceImage = new Image();
-sourceImage.src = "bouquet-cutout.png";
 
 sourceImage.onload = () => {
+  console.log("Bouquet image loaded successfully!");
+
   artwork = createASCII(sourceImage);
   startButton.disabled = false;
 };
 
 sourceImage.onerror = () => {
-  console.error(
-    "Could not find bouquet-cutout.png. Put it beside index.html."
-  );
+  console.error("Could not load bouquet-cutout.png");
 };
+
+sourceImage.src = "./bouquet-cutout.png";
+
 
 // ------------------------------------------------
 // CONVERT PHOTO INTO COLOURED ASCII CHARACTERS
