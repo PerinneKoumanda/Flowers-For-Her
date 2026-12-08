@@ -231,10 +231,10 @@ const step = 3;
   };
 
   const next = [];
-  const step = 3;
+  const gridSpacing = 3;
 
-  for (let y = 0; y < 1000; y += step) {
-    for (let x = 0; x < 900; x += step) {
+  for (let y = 0; y < 1000; y += gridSpacing) {
+  for (let x = 0; x < 900; x += gridSpacing) {
       const index = (y * 900 + x) * 4;
       const r = pixels[index];
       const g = pixels[index + 1];
