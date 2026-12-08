@@ -24,7 +24,7 @@ function addParticle(x, y, z, color, size = 4) {
 
 // Fill an elliptical petal with particles
 function makePetal(cx, cy, angle, length, width, color, z = 0) {
-  const count = Math.round(length * width * 0.8);
+  const count = Math.round(length * width * 0.12);
 
   for (let i = 0; i < count; i++) {
     const a = Math.random() * Math.PI * 2;
