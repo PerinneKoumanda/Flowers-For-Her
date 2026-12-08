@@ -1,42 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Have Something For You ♡</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Something for You</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="scene">
+    <div class="intro" id="intro">
+      <p class="eyebrow">A LITTLE SURPRISE</p>
+      <h1>I have something<br>for you...</h1>
+      <button id="startButton">Open your gift <span>♡</span></button>
+    </div>
 
-<main class="scene">
+    <div class="countdown" id="countdown" aria-live="polite"></div>
 
-  <div class="stars" id="stars"></div>
+    <canvas id="bouquet" aria-label="A colourful character-art bouquet of sunflowers and tulips"></canvas>
 
-  <section class="intro" id="intro">
-    <p class="small">A LITTLE SURPRISE</p>
-    <h1>I have something<br>for you...</h1>
-    <span class="heart">♡</span>
-  </section>
+    <div class="message" id="message">
+      <p>For someone who makes the world a little more beautiful.</p>
+      <span>With love ♡</span>
+    </div>
 
-  <div id="countdown"></div>
+    <div class="controls" id="controls">
+      <button id="musicButton">♫ Play music</button>
+      <button id="replayButton">↻ Replay</button>
+    </div>
 
-  <canvas id="bouquet" width="900" height="720"></canvas>
+    <div class="signature">MADE WITH LOVE</div>
+  </main>
 
-  <section class="ending" id="ending">
-    <p>If I had a flower for every time I thought of you,</p>
-    <p>I could walk forever in my garden. ♡</p>
-  </section>
-
-  <div class="controls">
-    <button id="musicBtn">♫ Play music</button>
-    <button id="replayBtn">↻ Replay</button>
-  </div>
-
-  <div class="signature">MADE WITH LOVE ♡</div>
-
-</main>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
